@@ -47,7 +47,7 @@ jobs:
         id: version
         run: |
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT";
-          else echo "tag=v$(node -p 'require(\"./package.json\").version')" >> "$GITHUB_OUTPUT"; fi
+          else echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"; fi
 
       - name: Publier la Release
         uses: softprops/action-gh-release@v2
