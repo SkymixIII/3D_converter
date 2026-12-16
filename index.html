@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>3D Converter — avant / après</title>
+	<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="logo">◆</span>
+			<div>
+				<h1>3D Converter</h1>
+				<p>Convertis tes modèles 3D sans perdre les textures — compare avant / après.</p>
+			</div>
+		</div>
+		<div class="toggles">
+			<label><input type="checkbox" id="sync" checked /> Caméras synchronisées</label>
+			<label><input type="checkbox" id="wire" /> Fil de fer</label>
+		</div>
+	</header>
+
+	<main class="panes">
+		<!-- AVANT -->
+		<section class="pane" id="pane-before">
+			<div class="pane-head">
+				<span class="tag">AVANT</span>
+				<span class="filename" id="before-name">Aucun modèle</span>
+				<div class="actions">
+					<label class="btn">Ouvrir des fichiers…<input type="file" id="file-input" multiple hidden /></label>
+					<label class="btn ghost">Dossier…<input type="file" id="dir-input" webkitdirectory multiple hidden /></label>
+				</div>
+			</div>
+			<div class="format-info" id="source-info">
+				<div><span class="badge neutral">Source</span>Dépose un modèle avec ses textures, un dossier complet ou un .zip.</div>
+				<div><b>Astuce :</b> l'OBJ a besoin de son .mtl et de ses images ; le FBX, le GLB et l'USDZ embarquent souvent tout.</div>
+			</div>
+			<div class="view" id="view-before">
+				<div class="drop-hint" id="drop-hint">
+					<div class="drop-icon">⇩</div>
+					<strong>Dépose ton modèle ici</strong>
+					<span>GLB, glTF, FBX, OBJ + MTL, DAE, USDZ, 3MF, PLY, STL, 3DS, X, BLEND…</span>
+					<span class="small">Pense à déposer les textures avec le modèle (sélection multiple, dossier ou .zip).</span>
+				</div>
+				<div class="busy" id="busy-before" hidden><div class="spinner"></div><span>Chargement…</span></div>
+			</div>
+			<div class="pane-foot">
+				<div class="stats" id="before-stats"></div>
+				<div class="thumbs" id="before-thumbs"></div>
+				<ul class="warnings" id="before-warnings"></ul>
+			</div>
+		</section>
+
+		<!-- APRÈS -->
+		<section class="pane" id="pane-after">
+			<div class="pane-head">
+				<span class="tag after">APRÈS</span>
+				<select id="format"></select>
+				<div class="actions">
+					<button class="btn primary" id="download" disabled>Télécharger</button>
+				</div>
+			</div>
+			<div class="format-info" id="format-info"></div>
+			<div class="view" id="view-after">
+				<div class="drop-hint passive" id="after-hint">
+					<strong>Le résultat converti s'affichera ici</strong>
+					<span>Il est relu depuis le fichier produit : ce que tu vois est exactement ce que tu télécharges.</span>
+				</div>
+				<div class="busy" id="busy-after" hidden><div class="spinner"></div><span>Conversion…</span></div>
+			</div>
+			<div class="pane-foot">
+				<div class="stats" id="after-stats"></div>
+				<div class="thumbs" id="after-thumbs"></div>
+				<ul class="files" id="after-files"></ul>
+				<ul class="warnings" id="after-warnings"></ul>
+			</div>
+		</section>
+	</main>
+
+	<div class="drop-overlay" id="drop-overlay" hidden><div>Lâche pour charger le modèle</div></div>
+
+	<script type="module" src="./src/main.js"></script>
+</body>
+</html>
