@@ -33,13 +33,11 @@ npm run preview  # pour la tester en local
 
 Le dépôt contient deux workflows GitHub Actions :
 
-- **Build & Release** (`.github/workflows/release.yml`) : à chaque tag `v*`, GitHub
-  construit l'appli et publie une **Release** avec `3d-converter-build.zip`.
-  ```bash
-  git tag v1.0.0
-  git push origin v1.0.0
-  ```
-  Puis onglet **Releases** du dépôt → télécharge `3d-converter-build.zip`, dézippe,
+- **Build & Release** (`.github/workflows/release.yml`) : à chaque push sur `main`,
+  GitHub construit l'appli et publie (ou met à jour) la **Release** `v<version>`
+  (version lue dans `package.json`) avec `3d-converter-build.zip`. Pour sortir une
+  nouvelle version, augmente `"version"` dans `package.json` puis pousse.
+  Onglet **Releases** du dépôt → télécharge `3d-converter-build.zip`, dézippe,
   et double-clique sur `Lancer-Windows.bat`, `Lancer-Mac.command` ou `Lancer-Linux.sh`
   (Node.js requis ; le navigateur s'ouvre sur l'appli). Un simple double-clic sur
   `index.html` ne marche pas : les navigateurs bloquent les modules et le WebAssembly
