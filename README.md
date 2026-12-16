@@ -31,19 +31,27 @@ npm run preview  # pour la tester en local
 
 ## Télécharger une version prête à l'emploi (GitHub)
 
-Le dépôt contient deux workflows GitHub Actions :
+Le workflow `.github/workflows/build.yml` construit l'appli à chaque push, comme pour
+remesh :
 
-- **Build & Release** (`.github/workflows/release.yml`) : à chaque push sur `main`,
-  GitHub construit l'appli et publie (ou met à jour) la **Release** `v<version>`
-  (version lue dans `package.json`) avec `3d-converter-build.zip`. Pour sortir une
-  nouvelle version, augmente `"version"` dans `package.json` puis pousse.
-  Onglet **Releases** du dépôt → télécharge `3d-converter-build.zip`, dézippe,
-  et double-clique sur `Lancer-Windows.bat`, `Lancer-Mac.command` ou `Lancer-Linux.sh`
-  (Node.js requis ; le navigateur s'ouvre sur l'appli). Un simple double-clic sur
-  `index.html` ne marche pas : les navigateurs bloquent les modules et le WebAssembly
-  ouverts en `file://`.
-- **GitHub Pages** (`.github/workflows/pages.yml`) : à chaque push sur `main`, l'appli
-  est publiée en ligne. À activer une fois dans *Settings → Pages → Source : GitHub Actions*.
+- **Onglet Actions** → dernier run « build » → section **Artifacts** :
+  `3d-converter-windows` (`.exe`), `3d-converter-macos`, `3d-converter-linux`
+  et `3d-converter-web`.
+- **Onglet Releases** : les mêmes fichiers zippés, dans la Release `v<version>`
+  (version lue dans `package.json`, mise à jour à chaque push sur `main`).
+
+Les exécutables sont autonomes (Node.js embarqué, aucune installation) : un double-clic
+lance un petit serveur local et ouvre l'appli dans le navigateur. Garde la fenêtre
+ouverte pendant l'utilisation.
+
+- **Windows** : SmartScreen peut avertir (exécutable non signé) → « Informations
+  complémentaires » → « Exécuter quand même ».
+- **macOS** : clic droit → **Ouvrir** la première fois (exécutable non notarié).
+
+Construire l'exécutable soi-même : `npm run build:exe` → `release/3d-converter(.exe)`.
+
+L'appli peut aussi être publiée en ligne (`.github/workflows/pages.yml`) : à activer une
+fois dans *Settings → Pages → Source : GitHub Actions*.
 
 ## Formats
 
@@ -101,8 +109,10 @@ src/io/exporters.js     liste des formats de sortie + export glTF/GLB/USDZ
 src/io/sceneData.js     extraction neutre (maillages, matériaux, textures PNG)
 src/io/writers/         écrivains OBJ, FBX, Collada, 3MF, PLY, STL
 scripts/copy-vendor.mjs copie assimp dans public/vendor (lancé par npm)
-launchers/               serveur local + lanceurs ajoutés à l'archive de la Release
-.github/workflows/      build + Release, et déploiement GitHub Pages
+desktop/main.cjs        exécutable autonome (serveur local embarquant dist/)
+scripts/build-exe.mjs   fabrique l'exécutable (Node SEA + postject)
+launchers/              lanceurs Node.js pour la version web
+.github/workflows/      build (exécutables + Release) et GitHub Pages
 ```
 
 ## Limites connues

@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Convertisseur de modèles 3D avec vue avant/après, conservation des textures",
+  "description": "Convertisseur de mod\u00e8les 3D avec vue avant/apr\u00e8s, conservation des textures",
   "scripts": {
     "postinstall": "node scripts/copy-vendor.mjs",
     "predev": "node scripts/copy-vendor.mjs",
     "dev": "vite",
     "prebuild": "node scripts/copy-vendor.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:exe": "npm run build && node scripts/build-exe.mjs"
   },
   "dependencies": {
     "assimpjs": "^0.0.10",
