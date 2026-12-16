@@ -15,7 +15,32 @@ permissions:
   contents: write
 
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+      - name: Ajouter les lanceurs
+        run: cp launchers/* dist/ && chmod +x dist/*.sh dist/*.command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3d-converter-web
+          path: dist
+
+  # L'appli web est construite une seule fois (job « web ») puis embarquée
+  # dans un exécutable par système.
   build:
+    needs: web
     strategy:
       fail-fast: false
       matrix:
@@ -35,31 +60,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
       - run: node scripts/build-exe.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
           path: release/3d-converter${{ matrix.exe }}
-
-  web:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - name: Ajouter les lanceurs
-        run: cp launchers/* dist/ && chmod +x dist/*.sh dist/*.command
-      - uses: actions/upload-artifact@v4
-        with:
-          name: 3d-converter-web
-          path: dist
 
   release:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
@@ -70,6 +79,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+      - run: rm -rf artifacts/dist
       - name: Préparer les fichiers
         run: |
           mkdir -p out
